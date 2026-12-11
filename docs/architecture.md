@@ -51,3 +51,7 @@ flowchart LR
 The coordinator assigns each request a job ID and records it before dispatch. The thread that picks it up records its own identifier. Successful jobs call the same ownership and model-approval checks as interactive requests, retaining the submitted request ID on the result. For the injected failure the thread records `injected_processing_failure` while the other jobs continue. Returning from the pool waits for the threads to exit. The reader then opens the journal directly from disk.
 
 UTC event timestamps establish when this program recorded each transition. Worker names identify local threads within this pool. The model field describes the version assigned to the job; a failed job can have that field even if inference never began. The failure reason records the simulated condition. These local files demonstrate evidence persistence after orderly shutdown. TPU scaling, production throughput, abrupt process loss, and log integrity require separate evidence.
+
+## What belongs in the assessment
+
+The local service relies on customer labels, file grants, model approvals and job records. The people who can edit those inputs, change the code or read local storage can affect the same customer promises. See the [mock service description](scope/soc2-system-description.md) for the workload boundary and the [proposed ISMS scope](scope/isms-scope.md) for the organizational responsibilities surrounding it.

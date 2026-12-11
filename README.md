@@ -46,3 +46,18 @@ Each run writes to a separate folder beneath `runtime/batches/`. After both pool
 Each folder contains `events.jsonl`, with one lifecycle event per line, and `jobs/<job_id>.json`, with the final job snapshot. The event journal holds identifiers and status metadata. The mock service stores successful input and output payloads separately under `requests/` and `results/`.
 
 [Observed quiet and spike traces](evidence/05-spike.md)
+
+## Practice the assessment
+
+Start with the [three-minute walkthrough](docs/walkthrough.md). Compare the [mock SOC 2 service description](docs/scope/soc2-system-description.md) with the [proposed ISO 27001 ISMS scope](docs/scope/isms-scope.md), then inspect the [control matrix](docs/assurance/control-matrix.csv) and [open evidence requests](docs/assurance/gaps.md).
+
+For a clean run that preserves your earlier `runtime/` files, clone the current revision into a new folder and follow **Try the first request** there. Run the remaining scenarios in that same environment:
+
+```sh
+python -m lab.demo isolation
+python -m lab.demo eligibility
+python -m lab.demo lineage
+python -m lab.demo spike
+```
+
+After the spike exits, run the three trace commands it prints.
