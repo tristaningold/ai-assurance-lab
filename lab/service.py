@@ -1,0 +1,24 @@
+import json
+from pathlib import Path
+from uuid import uuid4
+
+from .store import Store
+from .types import Principal, Request, Result
+
+
+FILES = Path(__file__).resolve().parent.parent / "fixtures" / "files.json"
+
+
+def submit_request(principal: Principal, file_id: str, prompt: str, store: Store) -> Result:
+    source = json.loads(FILES.read_text(encoding="utf-8"))[file_id]
+    request = Request(str(uuid4()), principal.customer_id, file_id, prompt)
+    result = Result(
+        result_id=str(uuid4()),
+        request_id=request.request_id,
+        customer_id=principal.customer_id,
+        model_version="mock-v1",
+        output=f"MOCK | {prompt} | {source['content']}",
+    )
+    store.save_request(request)
+    store.save_result(result)
+    return result

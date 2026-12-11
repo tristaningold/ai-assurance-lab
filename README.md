@@ -1,24 +1,23 @@
 # AI Assurance Lab
 
-A hands-on learning project for understanding AI architecture and explaining assurance boundaries.
+Trace a fictional manufacturing customer's request from a source file to a saved answer. The fictional vendor operates the service and model. This first exercise runs on your computer using synthetic records and a Python function that produces a mock answer.
 
-## Fictional scenario
+## Try the first request
 
-A vendor owns an AI manufacturing application, its model, and its cloud environment. Customers submit synthetic prompts and files and receive mock results. Later exercises will separate customer access from permission to reuse data for training.
-
-## Current progress
-
-- Local Git repository initialized on the `milestone-1` branch.
-- Isolated Python environment created in `.venv/`.
-- Application code and tests have not been built yet.
-
-## Open the project
-
-From this directory, activate the Python environment:
+From the repository root, using Python 3.12 or newer:
 
 ```sh
+python3 -m venv .venv
 source .venv/bin/activate
-python --version
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python -m lab.demo request
 ```
 
-Use `deactivate` to leave the environment. This project uses synthetic data only.
+If the environment is already set up, start at the activation command. The demo submits Alpha’s file `alpha-part-001` and prints the saved answer. Each run gets fresh identifiers.
+
+1. Open `runtime/results/<result_id>.json`, using the result ID printed by the demo.
+2. Follow its `request_id` to `runtime/requests/<request_id>.json`. This contains the prompt and the input file ID.
+3. Find that file ID in [the sample file catalog](fixtures/files.json) to see the source text and its listed owner.
+
+The caller supplies the customer label. This exercise tests persistence. The next exercise will test access across customers. Generated records live in the Git-ignored `runtime/` folder. See the [architecture diagram](docs/architecture.md).
