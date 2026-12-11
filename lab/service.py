@@ -11,6 +11,8 @@ FILES = Path(__file__).resolve().parent.parent / "fixtures" / "files.json"
 
 def submit_request(principal: Principal, file_id: str, prompt: str, store: Store) -> Result:
     source = json.loads(FILES.read_text(encoding="utf-8"))[file_id]
+    if source["customer_id"] != principal.customer_id:
+        raise PermissionError("Access denied")
     request = Request(str(uuid4()), principal.customer_id, file_id, prompt)
     result = Result(
         result_id=str(uuid4()),
@@ -21,4 +23,14 @@ def submit_request(principal: Principal, file_id: str, prompt: str, store: Store
     )
     store.save_request(request)
     store.save_result(result)
+    return result
+
+
+def get_result(principal: Principal, result_id: str, store: Store) -> Result:
+    try:
+        result = store.get_result(result_id)
+    except FileNotFoundError:
+        raise KeyError(result_id) from None
+    if result.customer_id != principal.customer_id:
+        raise PermissionError("Access denied")
     return result
