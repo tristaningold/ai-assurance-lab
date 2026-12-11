@@ -12,17 +12,22 @@ FILES = Path(__file__).resolve().parent.parent / "fixtures" / "files.json"
 
 def submit_request(principal: Principal, file_id: str, prompt: str, store: Store,
                    *, model_version: str = BASELINE) -> Result:
-    source = json.loads(FILES.read_text(encoding="utf-8"))[file_id]
-    if source["customer_id"] != principal.customer_id:
+    request = Request(str(uuid4()), principal.customer_id, file_id, prompt)
+    return process_request(request, store, model_version=model_version)
+
+
+def process_request(request: Request, store: Store, *, model_version: str = BASELINE) -> Result:
+    """Process the supplied request without replacing its correlation ID."""
+    source = json.loads(FILES.read_text(encoding="utf-8"))[request.file_id]
+    if source["customer_id"] != request.customer_id:
         raise PermissionError("Access denied")
     serving_model = require_approved_model(model_version, store)
-    request = Request(str(uuid4()), principal.customer_id, file_id, prompt)
     result = Result(
         result_id=str(uuid4()),
         request_id=request.request_id,
-        customer_id=principal.customer_id,
+        customer_id=request.customer_id,
         model_version=serving_model.version,
-        output=f"MOCK | {prompt} | {source['content']}",
+        output=f"MOCK | {request.prompt} | {source['content']}",
     )
     store.save_request(request)
     store.save_result(result)

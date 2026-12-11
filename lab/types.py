@@ -52,3 +52,13 @@ class ModelVersion:
     source_file_ids: list[str]
     training_run_id: str
     approved: bool
+
+
+@dataclass(frozen=True)
+class Job:
+    job_id: str
+    request_id: str
+    customer_id: str
+    model_version: str
+    worker_id: str | None
+    status: str
