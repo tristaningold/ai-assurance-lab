@@ -44,3 +44,11 @@ class Permission:
 class Eligibility:
     allowed: bool
     reason: str
+
+
+@dataclass(frozen=True)
+class ModelVersion:
+    version: str
+    source_file_ids: list[str]
+    training_run_id: str
+    approved: bool
