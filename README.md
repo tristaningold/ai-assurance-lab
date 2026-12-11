@@ -29,3 +29,7 @@ Generated records live in the Git-ignored `runtime/` folder. See the [architectu
 ## Check training reuse
 
 Run `python -m lab.demo eligibility` with the environment active. Follow Alpha's first file through its saved answer and then find the same file in the training decisions. Compare it with the file that has an active training grant. [Milestone 3 evidence](evidence/03-eligibility.md)
+
+## Trace a model release
+
+Run `python -m lab.demo lineage` with the environment active. Follow the green tile from its fictional permission record into the mock run. Watch the service deny a request using the new version, then serve the same request after the reviewer approves it. [Milestone 4 evidence](evidence/04-lineage.md)

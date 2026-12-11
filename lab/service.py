@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from uuid import uuid4
 
+from .models import BASELINE, require_approved_model
 from .store import Store
 from .types import Principal, Request, Result
 
@@ -9,16 +10,18 @@ from .types import Principal, Request, Result
 FILES = Path(__file__).resolve().parent.parent / "fixtures" / "files.json"
 
 
-def submit_request(principal: Principal, file_id: str, prompt: str, store: Store) -> Result:
+def submit_request(principal: Principal, file_id: str, prompt: str, store: Store,
+                   *, model_version: str = BASELINE) -> Result:
     source = json.loads(FILES.read_text(encoding="utf-8"))[file_id]
     if source["customer_id"] != principal.customer_id:
         raise PermissionError("Access denied")
+    serving_model = require_approved_model(model_version, store)
     request = Request(str(uuid4()), principal.customer_id, file_id, prompt)
     result = Result(
         result_id=str(uuid4()),
         request_id=request.request_id,
         customer_id=principal.customer_id,
-        model_version="mock-v1",
+        model_version=serving_model.version,
         output=f"MOCK | {prompt} | {source['content']}",
     )
     store.save_request(request)
