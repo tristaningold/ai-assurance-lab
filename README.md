@@ -1,12 +1,32 @@
 # AI Assurance Lab
 
-Trace a fictional manufacturing customer's request from a source file to a saved answer. The fictional vendor operates the service and model. This first exercise runs on your computer using synthetic records and a Python function that produces a mock answer.
+Alpha, a fictional manufacturer, gives a vendor a source file to answer a question. The vendor promises to keep each customer's results private, honor file-level training permissions and serve only approved model versions.
+
+## What I verified
+
+Alpha received a saved answer based on its blue-spacer file. The training decision excluded that same file because its permission record explicitly restricted reuse. The inference result and training decision share a file ID, so a reviewer can check both decisions against the same input. [Processing and training evidence](evidence/03-eligibility.md)
+
+| Follow one request | Inspect the corresponding test |
+| --- | --- |
+| A saved result points back to its request. | [Request persistence](tests/test_service.py#L8) |
+| Beta cannot read Alpha's result. | [Cross-customer read denial](tests/test_service.py#L37) |
+| Alpha receives an answer while training reuse is denied. | [Inference and training decisions](tests/test_eligibility.py#L47) |
+| The service rejects a model candidate before approval. | [Model release gate](tests/test_models.py#L50) |
+| The job history survives worker shutdown. | [Fresh-process trace lookup](tests/test_jobs.py#L90) |
+
+Use the [architecture diagram](docs/architecture.md) to locate each decision, the [control matrix](docs/assurance/control-matrix.csv) to connect it to evidence, and the [three-minute walkthrough](docs/walkthrough.md) to practice explaining the result.
+
+## What remains simulated or unverified
+
+The Python lab uses synthetic data, caller-supplied customer identities, mock answers and local threads. Production authentication, staff access, contractual permission records and cloud-provider controls require separate evidence. The [Google Cloud evidence record](evidence/08-cloud-access.md) lists six live access checks awaiting an authorized project. The [second-cloud change proposal](https://github.com/tristaningold/ai-assurance-lab/pull/7) assesses a possible AWS diagnostics transfer. Deployment and learner rehearsals remain open.
 
 ## Try the first request
 
-From the repository root, using Python 3.12 or newer:
+The local exercises use Python 3.12 or newer. The reference run used Python 3.14.0 and pytest 9.2.0. Start in a new directory with a POSIX shell. If you already have the repository, start at the virtual environment command in its root.
 
 ```sh
+git clone --branch main https://github.com/tristaningold/ai-assurance-lab.git
+cd ai-assurance-lab
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
