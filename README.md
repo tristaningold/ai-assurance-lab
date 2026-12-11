@@ -20,4 +20,8 @@ If the environment is already set up, start at the activation command. The demo 
 2. Follow its `request_id` to `runtime/requests/<request_id>.json`. This contains the prompt and the input file ID.
 3. Find that file ID in [the sample file catalog](fixtures/files.json) to see the source text and its listed owner.
 
-The caller supplies the customer label. This exercise tests persistence. The next exercise will test access across customers. Generated records live in the Git-ignored `runtime/` folder. See the [architecture diagram](docs/architecture.md).
+## Compare customer access
+
+From the same environment, run `python -m lab.demo isolation`. Alpha submits one request. Alpha and Beta then ask the service for the same result ID. The demo prints Alpha's answer and Beta's denial. A new run generates a fresh result ID.
+
+Generated records live in the Git-ignored `runtime/` folder. See the [architecture diagram](docs/architecture.md) and [ownership test evidence](evidence/02-isolation.md).
