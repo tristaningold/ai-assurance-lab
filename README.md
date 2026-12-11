@@ -33,3 +33,16 @@ Run `python -m lab.demo eligibility` with the environment active. Follow Alpha's
 ## Trace a model release
 
 Run `python -m lab.demo lineage` with the environment active. Follow the green tile from its fictional permission record into the mock run. Watch the service deny a request using the new version, then serve the same request after the reviewer approves it. [Milestone 4 evidence](evidence/04-lineage.md)
+
+## Reconstruct a request after its worker stops
+
+With the project environment active, run `python -m lab.demo spike`. The demo chooses one fictional Alpha request and uses it in two runs:
+
+- **Quiet control.** One worker handles the chosen request by itself.
+- **Spike.** A pool of four local threads handles twenty requests. The simulation interrupts the chosen request after a thread picks it up and before it processes the mock answer. The other jobs continue.
+
+Each run writes to a separate folder beneath `runtime/batches/`. After both pools stop, copy the two **Lookup for chosen request** commands into the terminal. Each command starts a new Python process. Follow the same request ID across the two folders and compare its job ID, worker, recorded times, model version, and final status. The third command lets you inspect a successful request from the spike.
+
+Each folder contains `events.jsonl`, with one lifecycle event per line, and `jobs/<job_id>.json`, with the final job snapshot. The event journal holds identifiers and status metadata. The mock service stores successful input and output payloads separately under `requests/` and `results/`.
+
+[Observed quiet and spike traces](evidence/05-spike.md)

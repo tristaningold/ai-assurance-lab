@@ -33,3 +33,21 @@ flowchart LR
 ```
 
 The service selects the preapproved baseline by default. To exercise a candidate, the demo explicitly requests its version. Each request checks release status before saving a result. The manifest links the version to its training run and file decisions. The release event links that same version to the reviewer and approval time. Local files and the supplied reviewer name are trusted in this simulation.
+
+## Temporary workers and job history
+
+```mermaid
+flowchart LR
+    Q[Batch coordinator] -->|queued event| J[Event journal on disk]
+    Q --> P[Local worker pool]
+    P -->|running event| J
+    P -->|request ID, customer and file| S[Existing mock service]
+    S -->|authorized inference| R[Request and result files]
+    P -->|final job snapshot| F[Job files on disk]
+    P -->|succeeded or failed event| J
+    J --> L[Fresh reader filtering by request ID]
+```
+
+The coordinator assigns each request a job ID and records it before dispatch. The thread that picks it up records its own identifier. Successful jobs call the same ownership and model-approval checks as interactive requests, retaining the submitted request ID on the result. For the injected failure the thread records `injected_processing_failure` while the other jobs continue. Returning from the pool waits for the threads to exit. The reader then opens the journal directly from disk.
+
+UTC event timestamps establish when this program recorded each transition. Worker names identify local threads within this pool. The model field describes the version assigned to the job; a failed job can have that field even if inference never began. The failure reason records the simulated condition. These local files demonstrate evidence persistence after orderly shutdown. TPU scaling, production throughput, abrupt process loss, and log integrity require separate evidence.
