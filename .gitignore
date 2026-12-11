@@ -9,3 +9,7 @@ runtime/
 cloud-private/
 .superpowers/
 .DS_Store
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
