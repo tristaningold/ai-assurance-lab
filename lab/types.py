@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -21,3 +22,25 @@ class Result:
     customer_id: str
     model_version: str
     output: str
+
+
+@dataclass(frozen=True)
+class CustomerFile:
+    file_id: str
+    customer_id: str
+    content: str
+
+
+@dataclass(frozen=True)
+class Permission:
+    file_id: str
+    customer_id: str
+    training_allowed: bool | None
+    expires_at: datetime | None
+    authorization_ref: str | None
+
+
+@dataclass(frozen=True)
+class Eligibility:
+    allowed: bool
+    reason: str

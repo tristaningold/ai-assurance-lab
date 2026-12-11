@@ -1,0 +1,23 @@
+[
+  {
+    "file_id": "alpha-part-001",
+    "customer_id": "alpha",
+    "training_allowed": false,
+    "expires_at": "2031-01-01T00:00:00Z",
+    "authorization_ref": "fictional-record-1"
+  },
+  {
+    "file_id": "alpha-part-002",
+    "customer_id": "alpha",
+    "training_allowed": true,
+    "expires_at": "2031-01-01T00:00:00Z",
+    "authorization_ref": "fictional-record-2"
+  },
+  {
+    "file_id": "alpha-part-003",
+    "customer_id": "alpha",
+    "training_allowed": true,
+    "expires_at": "2029-01-01T00:00:00Z",
+    "authorization_ref": "fictional-record-3"
+  }
+]

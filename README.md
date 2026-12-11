@@ -25,3 +25,7 @@ If the environment is already set up, start at the activation command. The demo 
 From the same environment, run `python -m lab.demo isolation`. Alpha submits one request. Alpha and Beta then ask the service for the same result ID. The demo prints Alpha's answer and Beta's denial. A new run generates a fresh result ID.
 
 Generated records live in the Git-ignored `runtime/` folder. See the [architecture diagram](docs/architecture.md) and [ownership test evidence](evidence/02-isolation.md).
+
+## Check training reuse
+
+Run `python -m lab.demo eligibility` with the environment active. Follow Alpha's first file through its saved answer and then find the same file in the training decisions. Compare it with the file that has an active training grant. [Milestone 3 evidence](evidence/03-eligibility.md)

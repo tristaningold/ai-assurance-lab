@@ -2,5 +2,17 @@
   "alpha-part-001": {
     "customer_id": "alpha",
     "content": "A blue spacer for a tabletop display."
+  },
+  "alpha-part-002": {
+    "customer_id": "alpha",
+    "content": "A green display tile."
+  },
+  "alpha-part-003": {
+    "customer_id": "alpha",
+    "content": "A red sample label."
+  },
+  "alpha-part-004": {
+    "customer_id": "alpha",
+    "content": "A yellow sample clip."
   }
 }
