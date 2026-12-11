@@ -13,3 +13,7 @@ Roles below are proposed owners for the fictional service. The local exercises p
 | Can someone change production logs after an incident? | Operations lead | Evidence-store permissions, retention configuration, monitoring and a surviving trace after an abrupt loss. Establish integrity, continuity and retention beyond a graceful local shutdown. |
 
 The matrix distinguishes locally exercised checks from these evidence requests. The public tests cover a local simulation at a point in time. [Control matrix](control-matrix.csv)
+
+## Proposed AWS path
+
+Before the first transfer, request the allowlist and rejection evidence, contractual authorization and region decision, effective exporter and reader permissions, destination and key policies, reconciliation/alert records, a deletion test that addresses copies and an applicable supplier-report review. Assign data governance, engineering, platform, operations and supplier risk to their respective evidence in the [change proposal](../changes/second-cloud.md). All of these requests remain open.

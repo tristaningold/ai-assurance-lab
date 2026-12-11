@@ -55,3 +55,15 @@ UTC event timestamps establish when this program recorded each transition. Worke
 ## What belongs in the assessment
 
 The local service relies on customer labels, file grants, model approvals and job records. The people who can edit those inputs, change the code or read local storage can affect the same customer promises. See the [mock service description](scope/soc2-system-description.md) for the workload boundary and the [proposed ISMS scope](scope/isms-scope.md) for the organizational responsibilities surrounding it.
+
+## Proposed second-cloud diagnostics path
+
+```mermaid
+flowchart LR
+    J[Existing job events] --> E[Proposed vendor allowlist exporter]
+    K[Separate customer pseudonym mapping] --> E
+    E -->|write-only transfer identity| B[Proposed vendor AWS diagnostics bucket]
+    B -->|time-limited read| O[Incident responder]
+```
+
+This is an undeployed design. See the [change proposal](changes/second-cloud.md) for proposed region, roles, retention and verification work.

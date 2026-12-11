@@ -65,3 +65,7 @@ After the spike exits, run the three trace commands it prints.
 ## Prepare the cloud access exercise
 
 The [Google Cloud exercise](docs/cloud-lab.md) defines two private buckets and three software identities. Its [evidence record](evidence/08-cloud-access.md) distinguishes the planned six reads from actual observations. The local Python demos run independently of cloud credentials.
+
+## Review the second-cloud proposal
+
+Review the proposed [AWS diagnostics transfer](docs/changes/second-cloud.md) and follow its effects on the service boundary, reader access and evidence requests.
